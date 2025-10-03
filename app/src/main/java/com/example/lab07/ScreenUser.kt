@@ -1,3 +1,5 @@
+package com.example.lab07
+
 import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.layout.Column
@@ -99,7 +101,7 @@ fun crearDatabase(context: Context): UserDatabase {
     ).build()
 }
 
-suspend fun getUsers(dao:UserDao): String {
+suspend fun getUsers(dao: UserDao): String {
     var rpta: String = ""
     //LaunchedEffect(Unit) {
     val users = dao.getAll()
@@ -111,7 +113,7 @@ suspend fun getUsers(dao:UserDao): String {
     return rpta
 }
 
-suspend fun AgregarUsuario(user: User, dao:UserDao): Unit {
+suspend fun AgregarUsuario(user: User, dao: UserDao): Unit {
     //LaunchedEffect(Unit) {
     try {
         dao.insert(user)

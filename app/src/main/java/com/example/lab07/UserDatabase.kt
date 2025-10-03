@@ -1,3 +1,5 @@
+package com.example.lab07
+
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
