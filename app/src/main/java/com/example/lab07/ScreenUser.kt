@@ -1,5 +1,3 @@
-package com.example.lab07
-
 import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.layout.Column
@@ -21,6 +19,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.room.Room
+import com.example.lab07.User
+import com.example.lab07.UserDao
+import com.example.lab07.UserDatabase
 import kotlinx.coroutines.launch
 
 @Composable
@@ -86,6 +87,15 @@ fun ScreenUser() {
         ) {
             Text("Listar Usuarios", fontSize=16.sp)
         }
+        Button(
+            onClick = {
+                coroutineScope.launch {
+                    EliminarUltimoUsuario(dao = dao)
+                }
+            }
+        ) {
+            Text("Eliminar Último Usuario", fontSize=16.sp)
+        }
         Text(
             text = dataUser.value, fontSize = 20.sp
         )
@@ -113,7 +123,7 @@ suspend fun getUsers(dao: UserDao): String {
     return rpta
 }
 
-suspend fun AgregarUsuario(user: User, dao: UserDao): Unit {
+suspend fun AgregarUsuario(user: User, dao:UserDao): Unit {
     //LaunchedEffect(Unit) {
     try {
         dao.insert(user)
@@ -122,4 +132,13 @@ suspend fun AgregarUsuario(user: User, dao: UserDao): Unit {
         Log.e("User","Error: insert: ${e.message}")
     }
     //}
+}
+
+suspend fun EliminarUltimoUsuario(dao:UserDao): Unit {
+    try {
+        dao.deleteLastUser()
+    }
+    catch (e: Exception) {
+        Log.e("User","Error: delete: ${e.message}")
+    }
 }
