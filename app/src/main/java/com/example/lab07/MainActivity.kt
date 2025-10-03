@@ -1,5 +1,6 @@
 package com.example.lab07
 
+import ScreenUser
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
